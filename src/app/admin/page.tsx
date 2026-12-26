@@ -1,6 +1,6 @@
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "../login/actions";
 
@@ -10,6 +10,7 @@ export const metadata = {
 
 async function SignedInAs() {
   await connection();
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -19,10 +20,27 @@ async function SignedInAs() {
     redirect("/login");
   }
 
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("full_name, role")
+    .eq("id", user.id)
+    .maybeSingle();
+
   return (
-    <p className="text-stone-600">
-      Signed in as <strong className="text-charcoal">{user.email}</strong>
-    </p>
+    <div className="flex flex-col gap-1">
+      <p className="text-stone-600">
+        Signed in as <strong className="text-charcoal">{user.email}</strong>
+      </p>
+      {profile ? (
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">
+          Role: {profile.role}
+        </p>
+      ) : (
+        <p role="alert" className="text-sm text-red-700">
+          No staff profile found. Ask the owner to add you.
+        </p>
+      )}
+    </div>
   );
 }
 
