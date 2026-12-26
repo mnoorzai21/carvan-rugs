@@ -96,6 +96,16 @@ export default async function Inventory({ searchParams }: Props) {
         })}
       </nav>
 
+      {category === "rug" && (
+        <Link
+          href="/admin/new/rug"
+          className="flex h-12 items-center justify-center gap-2 rounded bg-charcoal text-sm font-semibold uppercase tracking-[0.08em] text-white"
+        >
+          <span aria-hidden="true" className="text-lg text-gold-light">+</span>
+          Add rug
+        </Link>
+      )}
+
       {error && (
         <p role="alert" className="text-red-700">
           Could not load inventory: {error.message}
