@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import ItemActions from "./ItemActions";
 
 const CATEGORIES = [
   { value: "rug", label: "Rugs" },
@@ -124,26 +125,29 @@ export default async function Inventory({ searchParams }: Props) {
           return (
             <li
               key={item.id}
-              className="flex gap-3 rounded border border-line bg-white p-3"
+              className="flex flex-col gap-3 rounded border border-line bg-white p-3"
             >
-              <div className="flex h-28 w-22 shrink-0 items-center justify-center rounded-sm bg-sand text-xs text-stone-500">
-                No photo
+              <div className="flex gap-3">
+                <div className="flex h-28 w-22 shrink-0 items-center justify-center rounded-sm bg-sand text-xs text-stone-500">
+                  No photo
+                </div>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span
+                    className={`self-start rounded-sm px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] ${STATUS_CHIP[item.status] ?? ""
+                      }`}
+                  >
+                    {statusLabel}
+                  </span>
+                  <h2 className="font-serif text-xl font-semibold leading-tight">
+                    {item.title}
+                  </h2>
+                  {detail && <p className="text-sm text-stone-600">{detail}</p>}
+                  <p className="mt-auto font-serif text-lg font-bold text-gold-dark">
+                    {priceText}
+                  </p>
+                </div>
               </div>
-              <div className="flex min-w-0 flex-col gap-1">
-                <span
-                  className={`self-start rounded-sm px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] ${STATUS_CHIP[item.status] ?? ""
-                    }`}
-                >
-                  {statusLabel}
-                </span>
-                <h2 className="font-serif text-xl font-semibold leading-tight">
-                  {item.title}
-                </h2>
-                {detail && <p className="text-sm text-stone-600">{detail}</p>}
-                <p className="mt-auto font-serif text-lg font-bold text-gold-dark">
-                  {priceText}
-                </p>
-              </div>
+              <ItemActions itemId={item.id} title={item.title} status={item.status} />
             </li>
           );
         })}
