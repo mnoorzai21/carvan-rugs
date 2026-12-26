@@ -96,15 +96,13 @@ export default async function Inventory({ searchParams }: Props) {
         })}
       </nav>
 
-      {category === "rug" && (
-        <Link
-          href="/admin/new/rug"
-          className="flex h-12 items-center justify-center gap-2 rounded bg-charcoal text-sm font-semibold uppercase tracking-[0.08em] text-white"
-        >
-          <span aria-hidden="true" className="text-lg text-gold-light">+</span>
-          Add rug
-        </Link>
-      )}
+      <Link
+        href={category === "rug" ? "/admin/new/rug" : "/admin/new/jewelry"}
+        className="flex h-12 items-center justify-center gap-2 rounded bg-charcoal text-sm font-semibold uppercase tracking-[0.08em] text-white"
+      >
+        <span aria-hidden="true" className="text-lg text-gold-light">+</span>
+        {category === "rug" ? "Add rug" : "Add jewelry"}
+      </Link>
 
       {error && (
         <p role="alert" className="text-red-700">
