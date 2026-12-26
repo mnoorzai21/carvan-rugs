@@ -42,3 +42,18 @@ export const RUG_COLORS = [
   "Black",
   "Multicolor",
 ] as const;
+
+export const JEWELRY_KINDS = [
+  { value: "piece", label: "Jewelry piece" },
+  { value: "loose_stone", label: "Loose stone" },
+] as const;
+
+export const JEWELRY_TYPES = [
+  "Ring",
+  "Necklace",
+  "Earrings",
+  "Bracelet",
+  "Pendant",
+] as const;
+
+export const JEWELRY_STONES = ["Ruby", "Emerald", "Sapphire", "Other"] as const;
