@@ -1,22 +1,11 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { destroyImage, signParams } from "@/lib/cloudinary";
 import { createClient } from "@/lib/supabase/server";
 
 const FOLDER = "carvan/items";
 const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-
-// Cloudinary signature: sorted params + secret, hashed with SHA-1
-function sign(params: Record<string, string | number>) {
-  const toSign = Object.keys(params)
-    .sort()
-    .map((key) => `${key}=${params[key]}`)
-    .join("&");
-  return createHash("sha1")
-    .update(toSign + process.env.CLOUDINARY_API_SECRET)
-    .digest("hex");
-}
 
 async function requireStaff() {
   const supabase = await createClient();
@@ -35,7 +24,7 @@ export async function getUploadSignature() {
     apiKey: process.env.CLOUDINARY_API_KEY!,
     folder: FOLDER,
     timestamp,
-    signature: sign({ folder: FOLDER, timestamp }),
+    signature: signParams({ folder: FOLDER, timestamp }),
   };
 }
 
@@ -77,18 +66,8 @@ export async function deleteImage(imageId: string) {
   const deleted = data?.[0];
   if (!deleted) throw new Error("Photo not found.");
 
-  // Also remove the file from Cloudinary
   if (deleted.public_id) {
-    const timestamp = Math.round(Date.now() / 1000);
-    await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/destroy`, {
-      method: "POST",
-      body: new URLSearchParams({
-        public_id: deleted.public_id,
-        timestamp: String(timestamp),
-        api_key: process.env.CLOUDINARY_API_KEY!,
-        signature: sign({ public_id: deleted.public_id, timestamp }),
-      }),
-    });
+    await destroyImage(deleted.public_id);
   }
 
   revalidatePath(`/admin/items/${deleted.item_id}/edit`);

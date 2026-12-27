@@ -6,6 +6,7 @@ import JewelryForm from "@/app/admin/new/jewelry/JewelryForm";
 import { updateRug } from "@/app/admin/new/rug/actions";
 import { updateJewelry } from "@/app/admin/new/jewelry/actions";
 import PhotoManager from "./PhotoManager";
+import ItemDangerZone from "./ItemDangerZone";
 
 // Turn database values (numbers, null) into form text
 const text = (value: unknown) => (value == null ? "" : String(value));
@@ -29,11 +30,14 @@ export default async function EditItem({ params }: Props) {
     notFound();
   }
 
-  const { data: photos } = await supabase
-    .from("item_images")
-    .select("id, url, alt_text")
-    .eq("item_id", item.id)
-    .order("position");
+  const [{ data: photos }, { data: isOwner }] = await Promise.all([
+    supabase
+      .from("item_images")
+      .select("id, url, alt_text")
+      .eq("item_id", item.id)
+      .order("position"),
+    supabase.rpc("is_owner"),
+  ]);
 
   const header = (
     <>
@@ -45,6 +49,10 @@ export default async function EditItem({ params }: Props) {
       </div>
       <PhotoManager itemId={item.id} itemTitle={item.title} photos={photos ?? []} />
     </>
+  );
+
+  const footer = (
+    <ItemDangerZone itemId={item.id} itemTitle={item.title} isOwner={Boolean(isOwner)} />
   );
 
   if (item.category === "rug") {
@@ -67,6 +75,7 @@ export default async function EditItem({ params }: Props) {
             description: text(item.description),
           }}
         />
+        {footer}
       </>
     );
   }
@@ -91,6 +100,7 @@ export default async function EditItem({ params }: Props) {
           description: text(item.description),
         }}
       />
+      {footer}
     </>
   );
 }
