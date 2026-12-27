@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import ItemActions from "./ItemActions";
+import CldImage from "@/components/CldImage";
 
 const CATEGORIES = [
   { value: "rug", label: "Rugs" },
@@ -50,11 +51,13 @@ export default async function Inventory({ searchParams }: Props) {
   const { data: items, error } = await supabase
     .from("items")
     .select(
-      "id, title, status, price, show_price, size_label, material, jewelry_type, main_stone",
+      "id, title, status, price, show_price, size_label, material, jewelry_type, main_stone, item_images(url, position)",
     )
     .eq("category", category)
     .eq("status", status)
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .order("position", { referencedTable: "item_images" })
+    .limit(1, { referencedTable: "item_images" });
 
   return (
     <div className="flex flex-col gap-5">
@@ -136,9 +139,18 @@ export default async function Inventory({ searchParams }: Props) {
               className="flex flex-col gap-3 rounded border border-line bg-white p-3"
             >
               <div className="flex gap-3">
-                <div className="flex h-28 w-22 shrink-0 items-center justify-center rounded-sm bg-sand text-xs text-stone-500">
-                  No photo
-                </div>
+                {item.item_images?.[0] ? (
+                  <CldImage
+                    src={item.item_images[0].url}
+                    alt={item.title}
+                    transform="c_fill,w_176,h_224"
+                    className="h-28 w-22 shrink-0 rounded-sm object-cover"
+                  />
+                ) : (
+                  <div className="flex h-28 w-22 shrink-0 items-center justify-center rounded-sm bg-sand text-xs text-stone-500">
+                    No photo
+                  </div>
+                )}
                 <div className="flex min-w-0 flex-col gap-1">
                   <span
                     className={`self-start rounded-sm px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] ${STATUS_CHIP[item.status] ?? ""
