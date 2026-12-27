@@ -5,6 +5,7 @@ import RugForm from "@/app/admin/new/rug/RugForm";
 import JewelryForm from "@/app/admin/new/jewelry/JewelryForm";
 import { updateRug } from "@/app/admin/new/rug/actions";
 import { updateJewelry } from "@/app/admin/new/jewelry/actions";
+import PhotoManager from "./PhotoManager";
 
 // Turn database values (numbers, null) into form text
 const text = (value: unknown) => (value == null ? "" : String(value));
@@ -28,19 +29,28 @@ export default async function EditItem({ params }: Props) {
     notFound();
   }
 
-  const heading = (
-    <div className="flex flex-col gap-1">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
-        Edit {item.category === "rug" ? "rug" : "jewelry"}
-      </span>
-      <h1 className="font-serif text-4xl font-semibold">{item.title}</h1>
-    </div>
+  const { data: photos } = await supabase
+    .from("item_images")
+    .select("id, url, alt_text")
+    .eq("item_id", item.id)
+    .order("position");
+
+  const header = (
+    <>
+      <div className="flex flex-col gap-1">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
+          Edit {item.category === "rug" ? "rug" : "jewelry"}
+        </span>
+        <h1 className="font-serif text-4xl font-semibold">{item.title}</h1>
+      </div>
+      <PhotoManager itemId={item.id} itemTitle={item.title} photos={photos ?? []} />
+    </>
   );
 
   if (item.category === "rug") {
     return (
       <>
-        {heading}
+        {header}
         <RugForm
           mode="edit"
           action={updateRug.bind(null, item.id)}
@@ -63,7 +73,7 @@ export default async function EditItem({ params }: Props) {
 
   return (
     <>
-      {heading}
+      {header}
       <JewelryForm
         mode="edit"
         action={updateJewelry.bind(null, item.id)}
