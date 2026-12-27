@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { connection } from "next/server";
-import CldImage from "@/components/CldImage";
-import { formatPrice } from "@/lib/format";
+import RugCard from "@/components/site/RugCard";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export default async function FeaturedRugs() {
@@ -28,39 +26,11 @@ export default async function FeaturedRugs() {
 
   return (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
-      {rugs.map((rug) => {
-        const photo = rug.item_images?.[0];
-        return (
-          <li key={rug.id}>
-            <Link href={`/rugs/${rug.id}`} className="group flex flex-col gap-3">
-              <div className="overflow-hidden bg-sand">
-                {photo ? (
-                  <CldImage
-                    src={photo.url}
-                    alt={rug.title}
-                    transform="c_fill,w_600,h_750"
-                    className="aspect-[4/5] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="flex aspect-[4/5] w-full items-center justify-center text-sm text-stone-500">
-                    Photo coming soon
-                  </div>
-                )}
-              </div>
-              <div>
-                <h3 className="font-serif text-xl font-semibold leading-tight group-hover:text-gold-dark">
-                  {rug.title}
-                </h3>
-                <p className="text-sm text-stone-600">
-                  {[rug.size_label, formatPrice(rug.price, rug.show_price)]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              </div>
-            </Link>
-          </li>
-        );
-      })}
+      {rugs.map((rug) => (
+        <li key={rug.id}>
+          <RugCard rug={rug} />
+        </li>
+      ))}
     </ul>
   );
 }
