@@ -1,4 +1,5 @@
 import JewelryForm from "./JewelryForm";
+import { createJewelry } from "./actions";
 
 export const metadata = {
   title: "Add jewelry",
@@ -13,7 +14,7 @@ export default function NewJewelryPage() {
         </span>
         <h1 className="font-serif text-4xl font-semibold">Add jewelry</h1>
       </div>
-      <JewelryForm />
+      <JewelryForm action={createJewelry} />
     </main>
   );
 }
