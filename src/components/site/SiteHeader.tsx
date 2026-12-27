@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import MobileMenu from "./MobileMenu";
-import NavLinks from "./NavLinks";
+import NavLinks, { StaticNavLinks } from "./NavLinks";
 
 export default function SiteHeader() {
   return (
@@ -29,10 +30,19 @@ export default function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <NavLinks
-            className="flex gap-8"
-            linkClassName="py-3 text-sm font-semibold uppercase tracking-[0.08em] hover:text-gold-dark"
-          />
+          <Suspense
+            fallback={
+              <StaticNavLinks
+                className="flex gap-8"
+                linkClassName="py-3 text-sm font-semibold uppercase tracking-[0.08em] hover:text-gold-dark"
+              />
+            }
+          >
+            <NavLinks
+              className="flex gap-8"
+              linkClassName="py-3 text-sm font-semibold uppercase tracking-[0.08em] hover:text-gold-dark"
+            />
+          </Suspense>
         </nav>
 
         <Link
