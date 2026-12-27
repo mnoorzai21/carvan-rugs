@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useRef, useState, useTransition } from "react";
 import { markSold, setStatus } from "./actions";
@@ -83,6 +84,12 @@ export default function ItemActions({ itemId, title, status }: Props) {
             Publish
           </button>
         )}
+        <Link
+          href={`/admin/items/${itemId}/edit`}
+          className={`${secondary} flex items-center justify-center`}
+        >
+          Edit
+        </Link>
       </div>
 
       {error && (

@@ -3,8 +3,16 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { JEWELRY_KINDS, JEWELRY_STONES, JEWELRY_TYPES } from "@/lib/options";
-import type { JewelryFormState } from "@/lib/validation/jewelry";
-import { createJewelry } from "./actions";
+import type {
+  JewelryFormState,
+  JewelryFormValues,
+} from "@/lib/validation/jewelry";
+
+type Props = {
+  action: (state: JewelryFormState, formData: FormData) => Promise<JewelryFormState>;
+  initialValues?: JewelryFormValues;
+  mode?: "create" | "edit";
+};
 
 const label =
   "text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark";
@@ -21,14 +29,11 @@ function FieldError({ id, messages }: { id: string; messages?: string[] }) {
   );
 }
 
-export default function JewelryForm() {
-  const [state, formAction, pending] = useActionState<JewelryFormState, FormData>(
-    createJewelry,
-    {},
-  );
-  const v = state.values;
+export default function JewelryForm({ action, initialValues, mode = "create" }: Props) {
+  const [state, formAction, pending] = useActionState(action, {});
+  const v = state.values ?? initialValues;
   const e = state.errors ?? {};
-  const [kind, setKind] = useState<string>(v?.jewelry_kind ?? "piece");
+  const [kind, setKind] = useState<string>(v?.jewelry_kind || "piece");
 
   return (
     <form action={formAction} className="flex flex-col gap-5 pb-28">
@@ -97,7 +102,7 @@ export default function JewelryForm() {
           <select
             id="main_stone"
             name="main_stone"
-            defaultValue={v?.main_stone ?? JEWELRY_STONES[0]}
+            defaultValue={v?.main_stone || JEWELRY_STONES[0]}
             aria-invalid={!!e.main_stone}
             className={input}
           >
@@ -171,12 +176,20 @@ export default function JewelryForm() {
           <Link href="/admin?category=jewelry" className="flex h-12 items-center px-2 text-sm font-semibold">
             Cancel
           </Link>
-          <button type="submit" name="intent" value="draft" disabled={pending} className="h-12 flex-1 rounded border border-charcoal bg-white text-sm font-semibold uppercase tracking-[0.06em] disabled:opacity-60">
-            Save draft
-          </button>
-          <button type="submit" name="intent" value="publish" disabled={pending} className="h-12 flex-[2] rounded bg-gold text-sm font-semibold uppercase tracking-[0.06em] text-charcoal disabled:opacity-60">
-            {pending ? "Saving…" : "Publish"}
-          </button>
+          {mode === "create" ? (
+            <>
+              <button type="submit" name="intent" value="draft" disabled={pending} className="h-12 flex-1 rounded border border-charcoal bg-white text-sm font-semibold uppercase tracking-[0.06em] disabled:opacity-60">
+                Save draft
+              </button>
+              <button type="submit" name="intent" value="publish" disabled={pending} className="h-12 flex-[2] rounded bg-gold text-sm font-semibold uppercase tracking-[0.06em] text-charcoal disabled:opacity-60">
+                {pending ? "Saving…" : "Publish"}
+              </button>
+            </>
+          ) : (
+            <button type="submit" disabled={pending} className="h-12 flex-1 rounded bg-gold text-sm font-semibold uppercase tracking-[0.06em] text-charcoal disabled:opacity-60">
+              {pending ? "Saving…" : "Save changes"}
+            </button>
+          )}
         </div>
       </div>
     </form>
