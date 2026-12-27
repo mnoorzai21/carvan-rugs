@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HomeLink from "./HomeLink";
 import { CONTACT, NAV_LINKS } from "@/lib/site";
 
 const heading =
@@ -20,6 +21,9 @@ export default function SiteFooter() {
         <nav aria-label="Footer" className="flex flex-col gap-3">
           <h2 className={heading}>Explore</h2>
           <ul className="flex flex-col gap-2 text-sm">
+            <li>
+              <HomeLink className="hover:text-white" />
+            </li>
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-white">
