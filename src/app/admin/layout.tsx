@@ -1,6 +1,19 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { logout } from "../login/actions";
+
+export const metadata: Metadata = {
+  manifest: "/admin.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Carvan Admin",
+    statusBarStyle: "default",
+  },
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
+};
 
 export default function AdminLayout({
   children,
