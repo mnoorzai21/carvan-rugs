@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HomeLink from "./HomeLink";
+import { Suspense } from "react";
 import { CONTACT, NAV_LINKS } from "@/lib/site";
 
 const heading =
@@ -22,7 +23,15 @@ export default function SiteFooter() {
           <h2 className={heading}>Explore</h2>
           <ul className="flex flex-col gap-2 text-sm">
             <li>
-              <HomeLink className="hover:text-white" />
+              <Suspense
+                fallback={
+                  <Link href="/" className="hover:text-white">
+                    Home
+                  </Link>
+                }
+              >
+                <HomeLink className="hover:text-white" />
+              </Suspense>
             </li>
             {NAV_LINKS.map((link) => (
               <li key={link.href}>

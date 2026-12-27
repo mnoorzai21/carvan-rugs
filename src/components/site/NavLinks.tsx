@@ -10,13 +10,18 @@ type Props = {
   onNavigate?: () => void;
 };
 
-export default function NavLinks({ className = "", linkClassName = "", onNavigate }: Props) {
-  const pathname = usePathname();
-
+function NavList({
+  className = "",
+  linkClassName = "",
+  onNavigate,
+  pathname,
+}: Props & { pathname?: string }) {
   return (
     <ul className={className}>
       {NAV_LINKS.map((link) => {
-        const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+        const active =
+          pathname !== undefined &&
+          (pathname === link.href || pathname.startsWith(`${link.href}/`));
         return (
           <li key={link.href}>
             <Link
@@ -32,4 +37,15 @@ export default function NavLinks({ className = "", linkClassName = "", onNavigat
       })}
     </ul>
   );
+}
+
+// Highlights the current page (needs the URL, so wrap it in <Suspense>)
+export default function NavLinks(props: Props) {
+  const pathname = usePathname();
+  return <NavList {...props} pathname={pathname} />;
+}
+
+// Same links without the highlight: used as the Suspense fallback
+export function StaticNavLinks(props: Props) {
+  return <NavList {...props} />;
 }
