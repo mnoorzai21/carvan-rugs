@@ -3,6 +3,8 @@
 import { z } from "zod";
 import { createPublicClient } from "@/lib/supabase/public";
 import { inquirySchema, type InquiryValues } from "@/lib/validation/inquiry";
+import { after } from "next/server";
+import { notifyNewInquiry } from "@/lib/email";
 
 export type InquiryState = {
   ok: boolean;
@@ -51,6 +53,26 @@ export async function sendInquiry(
       values,
     };
   }
+
+  // Send the email after the response, so the customer doesn't wait for it
+  after(async () => {
+    let itemTitle: string | null = null;
+    if (itemId) {
+      const { data } = await supabase
+        .from("items")
+        .select("title")
+        .eq("id", itemId)
+        .maybeSingle();
+      itemTitle = data?.title ?? null;
+    }
+    await notifyNewInquiry({
+      name,
+      email: email || null,
+      phone: phone || null,
+      message,
+      itemTitle,
+    });
+  });
 
   return { ok: true };
 }
