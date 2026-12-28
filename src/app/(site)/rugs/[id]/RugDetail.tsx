@@ -6,6 +6,7 @@ import RugCard from "@/components/site/RugCard";
 import { formatPrice } from "@/lib/format";
 import { CONTACT, SITE_URL } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
+import InquiryForm from "@/components/site/InquiryForm";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -146,6 +147,14 @@ export default async function RugDetail({
           )}
         </div>
       </div>
+
+      <section className="max-w-2xl border-t border-line pt-10">
+        <InquiryForm
+          itemId={rug.id}
+          heading="Ask about this rug"
+          defaultMessage={`Hello, I'm interested in the ${rug.title}. `}
+        />
+      </section>
 
       {more && more.length > 0 && (
         <section aria-labelledby="more-heading" className="flex flex-col gap-6 border-t border-line pt-10">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageIntro from "@/components/site/PageIntro";
 import { CONTACT, HOURS, whatsappLink } from "@/lib/site";
 import { outlineBtn, primaryBtn } from "@/lib/styles";
+import InquiryForm from "@/components/site/InquiryForm";
 
 export const metadata: Metadata = {
   title: "Visit",
@@ -86,6 +87,10 @@ export default function VisitPage() {
           className="aspect-[4/3] w-full border border-line md:aspect-auto md:min-h-[420px]"
         />
       </div>
+      
+      <section className="max-w-2xl border-t border-line pt-10">
+        <InquiryForm />
+      </section>
     </div>
   );
 }
