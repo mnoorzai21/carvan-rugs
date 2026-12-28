@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { logout } from "../login/actions";
+import NewInquiriesBadge from "./NewInquiriesBadge";
 
 export const metadata: Metadata = {
   manifest: "/admin.webmanifest",
@@ -34,14 +36,25 @@ export default function AdminLayout({
               className="h-12 w-auto"
             />
           </Link>
-          <form action={logout}>
-            <button
-              type="submit"
-              className="h-10 rounded border border-charcoal px-4 text-xs font-semibold uppercase tracking-[0.08em]"
+          <div className="flex items-center gap-2">
+            <Link
+              href="/admin/inquiries"
+              className="flex h-10 items-center rounded px-3 text-xs font-semibold uppercase tracking-[0.08em] hover:bg-sand"
             >
-              Sign out
-            </button>
-          </form>
+              Messages
+              <Suspense fallback={null}>
+                <NewInquiriesBadge />
+              </Suspense>
+            </Link>
+            <form action={logout}>
+              <button
+                type="submit"
+                className="h-10 rounded border border-charcoal px-4 text-xs font-semibold uppercase tracking-[0.08em]"
+              >
+                Sign out
+              </button>
+            </form>
+          </div>
         </div>
       </header>
       {children}
