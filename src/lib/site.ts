@@ -15,4 +15,17 @@ export const CONTACT = {
   whatsappHref: "https://wa.me/10000000000",
   address: "306 Ballantyne Street, El Cajon, CA",
   hours: "Mon–Fri 9:00 am – 8:30 pm · Sat–Sun 9:00 am – 6:00 pm",
+  directionsHref:
+    "https://www.google.com/maps/dir/?api=1&destination=306+Ballantyne+Street,+El+Cajon,+CA",
+  mapEmbedSrc:
+    "https://www.google.com/maps?q=306+Ballantyne+Street,+El+Cajon,+CA&output=embed",
 };
+
+export const HOURS = [
+  { days: "Mon–Fri", time: "9:00 am – 8:30 pm" },
+  { days: "Sat–Sun", time: "9:00 am – 6:00 pm" },
+] as const;
+
+export function whatsappLink(message: string) {
+  return `${CONTACT.whatsappHref}?text=${encodeURIComponent(message)}`;
+}

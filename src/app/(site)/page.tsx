@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import FeaturedRugs from "@/components/site/FeaturedRugs";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, HOURS } from "@/lib/site";
 
 const eyebrow =
   "text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark";
@@ -44,8 +44,6 @@ function FeaturedRugsSkeleton() {
 }
 
 export default function Home() {
-  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`;
-
   return (
     <>
       {/* Hero */}
@@ -207,7 +205,13 @@ export default function Home() {
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">Hours</dt>
-              <dd className="mt-1">{CONTACT.hours}</dd>
+              <dd className="mt-1">
+                {HOURS.map((h) => (
+                  <span key={h.days} className="block">
+                    {h.days} {h.time}
+                  </span>
+                ))}
+              </dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">Phone</dt>
@@ -219,7 +223,7 @@ export default function Home() {
             <a href={CONTACT.whatsappHref} className={outlineBtn} target="_blank" rel="noopener noreferrer">
               WhatsApp
             </a>
-            <a href={directions} className={outlineBtn} target="_blank" rel="noopener noreferrer">
+            <a href={CONTACT.directionsHref} className={outlineBtn} target="_blank" rel="noopener noreferrer">
               Directions
             </a>
           </div>
