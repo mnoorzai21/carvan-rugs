@@ -10,9 +10,9 @@ export const NAV_LINKS = [
 
 // Placeholders until the owner confirms the real details
 export const CONTACT = {
-  phone: "[Phone number]",
-  phoneHref: "tel:+10000000000",
-  whatsappHref: "https://wa.me/10000000000",
+  phone: "(619) 201-5918",
+  phoneHref: "tel:+16192015918",
+  whatsappHref: "https://wa.me/16192015918",
   address: "306 Ballantyne Street, El Cajon, CA",
   hours: "Mon–Fri 9:00 am – 8:30 pm · Sat–Sun 9:00 am – 6:00 pm",
   directionsHref:

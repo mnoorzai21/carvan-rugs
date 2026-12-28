@@ -5,6 +5,7 @@ import JewelryCard, { jewelrySubtitle } from "@/components/site/JewelryCard";
 import PhotoGallery from "@/components/site/PhotoGallery";
 import { CONTACT, SITE_URL } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
+import InquiryForm from "@/components/site/InquiryForm";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -145,6 +146,14 @@ export default async function JewelryDetail({
           )}
         </div>
       </div>
+
+      <section className="max-w-2xl border-t border-line pt-10">
+        <InquiryForm
+          itemId={item.id}
+          heading="Ask about this piece"
+          defaultMessage={`Hello, I'd like the price of the ${item.title}. `}
+        />
+      </section>
 
       {more && more.length > 0 && (
         <section aria-labelledby="more-heading" className="flex flex-col gap-6 border-t border-line pt-10">
