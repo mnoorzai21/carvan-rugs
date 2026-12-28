@@ -1,7 +1,7 @@
 import Link from "next/link";
 import HomeLink from "./HomeLink";
 import { Suspense } from "react";
-import { CONTACT, NAV_LINKS } from "@/lib/site";
+import { CONTACT, HOURS, NAV_LINKS } from "@/lib/site";
 
 const heading =
   "text-xs font-semibold uppercase tracking-[0.14em] text-gold-light";
@@ -47,7 +47,13 @@ export default function SiteFooter() {
           <h2 className={heading}>Visit us</h2>
           <address className="flex flex-col gap-2 text-sm not-italic">
             <span>{CONTACT.address}</span>
-            <span>{CONTACT.hours}</span>
+            <span>
+              {HOURS.map((h) => (
+                <span key={h.days} className="block">
+                  {h.days} {h.time}
+                </span>
+              ))}
+            </span>
             <a href={CONTACT.phoneHref} className="hover:text-white">
               {CONTACT.phone}
             </a>
