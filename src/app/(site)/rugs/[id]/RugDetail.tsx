@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { CONTACT, SITE_URL } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 import InquiryForm from "@/components/site/InquiryForm";
+import JsonLd from "@/components/site/JsonLd";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -67,8 +68,31 @@ export default async function RugDetail({
     }: ${SITE_URL}/rugs/${rug.id}`;
   const askHref = `${CONTACT.whatsappHref}?text=${encodeURIComponent(message)}`;
 
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: rug.title,
+    description: rug.description ?? undefined,
+    sku: rug.sku ?? undefined,
+    image: (rug.item_images ?? []).map((img) => img.url),
+    ...(rug.price && !isSold
+      ? {
+        offers: {
+          "@type": "Offer",
+          price: rug.price,
+          priceCurrency: "USD",
+          availability: isReserved
+            ? "https://schema.org/LimitedAvailability"
+            : "https://schema.org/InStock",
+          url: `${SITE_URL}/rugs/${rug.id}`,
+        },
+      }
+      : {}),
+  };
+
   return (
     <div className="flex flex-col gap-10">
+      <JsonLd data={productLd} />
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-stone-600">
           <li><Link href="/" className="hover:text-charcoal hover:underline">Home</Link></li>

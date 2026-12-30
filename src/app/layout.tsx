@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,12 +15,18 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Carvan Rugs & Jewelry",
     template: "%s | Carvan Rugs & Jewelry",
   },
   description:
-    "Hand-knotted Afghan rugs and Afghan gemstone jewelry set in silver.",
+    "Hand-knotted Afghan rugs and Afghan gemstone jewelry set in silver. Visit our showroom in El Cajon, CA.",
+  openGraph: {
+    siteName: "Carvan Rugs & Jewelry",
+    type: "website",
+    locale: "en_US",
+  },
 };
 
 export default function RootLayout({

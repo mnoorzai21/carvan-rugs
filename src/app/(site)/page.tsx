@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import FeaturedRugs from "@/components/site/FeaturedRugs";
 import { CONTACT, HOURS, SITE_PHOTOS } from "@/lib/site";
 import CldImage from "@/components/CldImage";
+import JsonLd from "@/components/site/JsonLd";
+import { storeJsonLd } from "@/lib/seo";
 
 const eyebrow =
   "text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark";
@@ -47,6 +49,7 @@ function FeaturedRugsSkeleton() {
 export default function Home() {
   return (
     <>
+      <JsonLd data={storeJsonLd()} />
       {/* Hero */}
       <section className="mx-auto max-w-6xl px-4 pt-8 md:pt-12">
         <div className="grid overflow-hidden border border-line bg-white md:grid-cols-2">
