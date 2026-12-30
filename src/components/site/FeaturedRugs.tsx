@@ -8,7 +8,7 @@ export default async function FeaturedRugs() {
   const supabase = createPublicClient();
   const { data: rugs } = await supabase
     .from("items")
-    .select("id, title, size_label, price, show_price, item_images(url, position)")
+    .select("id, title, size_label, price:public_price, show_price, item_images(url, position)")
     .eq("category", "rug")
     .eq("status", "for_sale")
     .order("created_at", { ascending: false })
