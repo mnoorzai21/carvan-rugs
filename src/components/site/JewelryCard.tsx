@@ -12,7 +12,9 @@ export type JewelryCardData = {
   item_images?: { url: string }[] | null;
 };
 
-export function jewelrySubtitle(item: JewelryCardData) {
+export function jewelrySubtitle(
+  item: Pick<JewelryCardData, "jewelry_kind" | "jewelry_type" | "main_stone" | "carat">,
+) {
   const parts =
     item.jewelry_kind === "loose_stone"
       ? ["Loose stone", item.main_stone, item.carat ? `${item.carat} ct` : null]
