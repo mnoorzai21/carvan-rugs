@@ -14,15 +14,15 @@ export const metadata: Metadata = {
 const STORY = [
   {
     title: "A land of precious stones",
-    body: "Afghanistan's mountains hold some of the most beautiful natural stones in the world, from deep red rubies to rich green emeralds. We want every visitor to see their depth and variety, and to know where they come from.",
+    body: "Afghanistan's mountains hold some of the most beautiful natural stones in the world, from deep red rubies to rich green emeralds. Yet through nearly five decades of war, Afghans had little chance to bring these stones to the international market themselves.",
   },
   {
     title: "Hands that deserve the credit",
-    body: "Every rug we carry was woven by the hands of skilled Afghan women, knot by knot, over months of patient work. Their craft has been passed down through generations. Yet through the long years of war, their work was rarely seen and seldom given the credit it deserves.",
+    body: "Every rug we carry is woven by the hands of skilled Afghan women and men, knot by knot, over months of patient work. Their craft has been passed down through generations, but for decades it was rarely seen and seldom given the credit it deserves.",
   },
   {
     title: "Why we do this",
-    body: "Afghanistan may have been overlooked, but its culture of precious stones and skilled handwork never disappeared. Our goal is simple: to put Afghan makers front and center, and to direct real support back to the artisans and small businesses behind every piece.",
+    body: "Afghanistan's rich culture was overlooked for too long, but it never disappeared. Now Carvan has the chance to share it with the world: to put Afghan makers front and center, and to direct real support back to the artisans and small businesses behind every piece.",
   },
 ];
 
@@ -63,9 +63,10 @@ export default function AboutPage() {
           </h2>
           <p className="text-lg leading-relaxed text-stone-700">
             Carvan Rugs &amp; Jewelry was founded to share the living craft of
-            Afghanistan: rugs knotted by hand over many months, and jewelry set
-            with the gemstones the country has been known for since ancient
-            times.
+            Afghanistan: luxury rugs knotted by hand over many months, and
+            jewelry set with the gemstones the country has been known for since
+            ancient times. Each piece reflects rich cultural traditions and
+            tells a story of its own.
           </p>
         </div>
       </section>

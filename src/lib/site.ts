@@ -32,8 +32,8 @@ export function whatsappLink(message: string) {
 
 // Website photos, hosted on Cloudinary (folder: site)
 export const SITE_PHOTOS = {
-  hero: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798607213/carvan_18.jpg",
-  owner: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798607213/carvan_1.jpg",
+  hero: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798612102/carvan_2.jpg",
+  owner: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798612102/carvan-owner.jpg",
 };
 
 export const OWNER = {
