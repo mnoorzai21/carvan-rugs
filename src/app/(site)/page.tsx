@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import FeaturedRugs from "@/components/site/FeaturedRugs";
-import { CONTACT, HOURS } from "@/lib/site";
+import { CONTACT, HOURS, SITE_PHOTOS } from "@/lib/site";
+import CldImage from "@/components/CldImage";
 
 const eyebrow =
   "text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark";
@@ -63,10 +64,11 @@ export default function Home() {
               <Link href="/jewelry" className={outlineBtn}>See jewelry</Link>
             </div>
           </div>
-          {/* Placeholder until we have a real showroom photo */}
-          <div
-            aria-hidden="true"
-            className="min-h-72 bg-[#E9E1CC] bg-[repeating-linear-gradient(45deg,rgba(125,101,36,0.08)_0_10px,transparent_10px_22px)]"
+          <CldImage
+            src={SITE_PHOTOS.hero}
+            alt="A hand-knotted gold Afghan rug in the Carvan showroom"
+            transform="c_fill,g_center,w_1000,h_900"
+            className="h-full min-h-72 w-full object-cover"
           />
         </div>
       </section>
