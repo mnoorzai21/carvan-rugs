@@ -40,6 +40,11 @@ export default function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/sold" className="hover:text-white">
+                Recently sold
+              </Link>
+            </li>
           </ul>
         </nav>
 
