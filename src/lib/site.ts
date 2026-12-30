@@ -29,3 +29,14 @@ export const HOURS = [
 export function whatsappLink(message: string) {
   return `${CONTACT.whatsappHref}?text=${encodeURIComponent(message)}`;
 }
+
+// Website photos, hosted on Cloudinary (folder: site)
+export const SITE_PHOTOS = {
+  hero: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798607213/carvan_18.jpg",
+  owner: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798607213/carvan_1.jpg",
+};
+
+export const OWNER = {
+  name: "Mohammad Yousuf Hajizada",
+  title: "Owner, Carvan Rugs & Jewelry",
+};
