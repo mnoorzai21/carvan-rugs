@@ -28,7 +28,7 @@ export default async function RugDetail({
   const { data: rug } = await supabase
     .from("items")
     .select(
-      "id, title, status, price, show_price, rug_style, size_label, age, material, dyes, colors, sku, description, item_images(url, alt_text, position)",
+      "id, title, status, price:public_price, show_price, rug_style, size_label, age, material, dyes, colors, sku, description, item_images(url, alt_text, position)",
     )
     .eq("id", id)
     .eq("category", "rug")
@@ -39,7 +39,7 @@ export default async function RugDetail({
 
   const { data: more } = await supabase
     .from("items")
-    .select("id, title, size_label, price, show_price, item_images(url, position)")
+    .select("id, title, size_label, price:public_price, show_price, item_images(url, position)")
     .eq("category", "rug")
     .eq("status", "for_sale")
     .neq("id", rug.id)

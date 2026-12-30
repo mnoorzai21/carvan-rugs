@@ -45,7 +45,7 @@ export default async function RugCatalog({
   const supabase = createPublicClient();
   let query = supabase
     .from("items")
-    .select("id, title, size_label, price, show_price, status, item_images(url, position)", {
+    .select("id, title, size_label, price:public_price, show_price, status, item_images(url, position)", {
       count: "exact",
     })
     .eq("category", "rug")
@@ -56,9 +56,9 @@ export default async function RugCatalog({
   if (color) query = query.contains("colors", [color]);
 
   if (sort === "price_asc") {
-    query = query.order("price", { ascending: true, nullsFirst: false });
+    query = query.order("public_price", { ascending: true, nullsFirst: false });
   } else if (sort === "price_desc") {
-    query = query.order("price", { ascending: false, nullsFirst: false });
+    query = query.order("public_price", { ascending: false, nullsFirst: false });
   } else {
     query = query.order("created_at", { ascending: false });
   }
