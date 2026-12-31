@@ -27,13 +27,13 @@ export default function ItemActions({ itemId, title, status }: Props) {
   }
 
   const primary =
-    "h-11 flex-1 rounded bg-gold px-3 text-xs font-semibold uppercase tracking-[0.06em] text-charcoal disabled:opacity-60";
+    "h-11 w-full whitespace-nowrap rounded bg-gold px-3 text-xs font-semibold uppercase tracking-[0.06em] text-charcoal disabled:opacity-60 lg:w-auto lg:flex-1";
   const secondary =
-    "h-11 flex-1 rounded border border-charcoal bg-white px-3 text-xs font-semibold uppercase tracking-[0.06em] disabled:opacity-60";
+    "h-11 flex-1 whitespace-nowrap rounded border border-charcoal bg-white px-3 text-xs font-semibold uppercase tracking-[0.06em] disabled:opacity-60";
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {(status === "for_sale" || status === "on_hold") && (
           <button
             type="button"
