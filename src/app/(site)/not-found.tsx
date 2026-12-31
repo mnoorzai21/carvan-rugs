@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import NotFoundContent from "@/components/site/NotFoundContent";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+};
+
+export default function SiteNotFound() {
+  return <NotFoundContent />;
+}
