@@ -115,12 +115,14 @@ export default function Home() {
       <section aria-labelledby="jewelry-heading" className="bg-charcoal text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
           {SITE_PHOTOS.jewelry ? (
-            <CldImage
-              src={SITE_PHOTOS.jewelry}
-              alt="A silver ring set with a blue star sapphire"
-              transform="c_fill,g_auto,w_1000,h_700"
-              className="h-full min-h-64 w-full object-cover"
-            />
+            <div className="flex items-center justify-center bg-[#323235] p-6 md:p-10">
+              <CldImage
+                src={SITE_PHOTOS.jewelry}
+                alt="A silver ring set with a blue star sapphire"
+                transform="c_limit,w_900"
+                className="max-h-[400px] w-auto object-contain shadow-2xl ring-1 ring-gold/40"
+              />
+            </div>
           ) : (
             <div
               aria-hidden="true"
