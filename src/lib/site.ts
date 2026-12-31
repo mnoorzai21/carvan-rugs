@@ -33,8 +33,8 @@ export function whatsappLink(message: string) {
 // Website photos, hosted on Cloudinary (folder: site)
 export const SITE_PHOTOS = {
   hero: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798648819/carvan_1.jpg",
-  owner: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798612102/carvan-owner.jpg",
   jewelry: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798684205/carvan_6.jpg",
+  owner: "https://res.cloudinary.com/vnlko0ej/image/upload/v1798612102/carvan-owner.jpg",
 };
 
 export const OWNER = {
