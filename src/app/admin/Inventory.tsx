@@ -80,7 +80,7 @@ export default async function Inventory({ searchParams }: Props) {
         })}
       </nav>
 
-      <nav aria-label="Status" className="flex flex-wrap gap-2">
+      <nav aria-label="Status" className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
         {STATUSES.map((s) => {
           const active = s.value === status;
           return (
@@ -88,9 +88,9 @@ export default async function Inventory({ searchParams }: Props) {
               key={s.value}
               href={`/admin?category=${category}&status=${s.value}`}
               aria-current={active ? "page" : undefined}
-              className={`rounded px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] ${active
-                  ? "bg-charcoal text-white"
-                  : "border border-line bg-white text-charcoal"
+              className={`flex h-11 items-center justify-center whitespace-nowrap rounded px-1 text-xs font-semibold uppercase tracking-[0.04em] sm:px-4 sm:tracking-[0.06em] ${active
+                ? "bg-charcoal text-white"
+                : "border border-line bg-white text-charcoal"
                 }`}
             >
               {s.label}
