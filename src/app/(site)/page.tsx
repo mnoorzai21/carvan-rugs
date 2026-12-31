@@ -67,12 +67,14 @@ export default function Home() {
               <Link href="/jewelry" className={outlineBtn}>See jewelry</Link>
             </div>
           </div>
-          <CldImage
-            src={SITE_PHOTOS.hero}
-            alt="A hand-knotted gold Afghan rug in the Carvan showroom"
-            transform="c_fill,g_center,w_1000,h_900"
-            className="h-full min-h-72 w-full object-cover"
-          />
+          <div className="flex items-center justify-center bg-sand p-6 md:p-10">
+            <CldImage
+              src={SITE_PHOTOS.hero}
+              alt="A hand-knotted Afghan rug on display in the Carvan showroom"
+              transform="c_limit,w_900"
+              className="max-h-[520px] w-auto object-contain shadow-xl"
+            />
+          </div>
         </div>
       </section>
 
