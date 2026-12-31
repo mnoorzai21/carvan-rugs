@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { excerpt, shareImage, UUID_RE } from "@/lib/seo";
 import { createPublicClient } from "@/lib/supabase/public";
 import RugDetail from "./RugDetail";
+import DetailSkeleton from "@/components/site/DetailSkeleton";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function RugItemPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <Suspense fallback={<p className="text-stone-600">Loading…</p>}>
+      <Suspense fallback={<DetailSkeleton />}>
         <RugDetail params={params} />
       </Suspense>
     </div>

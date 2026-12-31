@@ -46,14 +46,14 @@ export default function VisitPage() {
           </section>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a href={CONTACT.phoneHref} className={`${primaryBtn} flex-1`}>
+            <a href={CONTACT.phoneHref} className={`${primaryBtn} sm:flex-1`}>
               Call
             </a>
             <a
               href={whatsappLink("Hello Carvan, I'd like to visit the showroom.")}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${outlineBtn} flex-1`}
+              className={`${outlineBtn} sm:flex-1`}
             >
               WhatsApp
             </a>
@@ -61,7 +61,7 @@ export default function VisitPage() {
               href={CONTACT.directionsHref}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${outlineBtn} flex-1`}
+              className={`${outlineBtn} sm:flex-1`}
             >
               Directions
             </a>
@@ -87,7 +87,7 @@ export default function VisitPage() {
           className="aspect-[4/3] w-full border border-line md:aspect-auto md:min-h-[420px]"
         />
       </div>
-      
+
       <section className="max-w-2xl border-t border-line pt-10">
         <InquiryForm />
       </section>

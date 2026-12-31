@@ -4,6 +4,7 @@ import { jewelrySubtitle } from "@/components/site/JewelryCard";
 import { excerpt, shareImage, UUID_RE } from "@/lib/seo";
 import { createPublicClient } from "@/lib/supabase/public";
 import JewelryDetail from "./JewelryDetail";
+import DetailSkeleton from "@/components/site/DetailSkeleton";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function JewelryItemPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <Suspense fallback={<p className="text-stone-600">Loading…</p>}>
+      <Suspense fallback={<DetailSkeleton />}>
         <JewelryDetail params={params} />
       </Suspense>
     </div>

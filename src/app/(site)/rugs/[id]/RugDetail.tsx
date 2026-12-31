@@ -135,10 +135,10 @@ export default async function RugDetail({
           ) : null}
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a href={askHref} target="_blank" rel="noopener noreferrer" className={`${primaryBtn} flex-1`}>
+            <a href={askHref} target="_blank" rel="noopener noreferrer" className={`${primaryBtn} sm:flex-1`}>
               Ask on WhatsApp
             </a>
-            <a href={CONTACT.phoneHref} className={`${outlineBtn} flex-1`}>
+            <a href={CONTACT.phoneHref} className={`${outlineBtn} sm:flex-1`}>
               Call
             </a>
           </div>

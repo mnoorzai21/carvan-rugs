@@ -34,7 +34,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
-      <body className="bg-ivory font-sans text-charcoal antialiased">
+      <body suppressHydrationWarning className="bg-ivory font-sans text-charcoal antialiased">
         {children}
       </body>
     </html>
