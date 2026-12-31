@@ -1,5 +1,6 @@
 import Image from "next/image";
 import LoginForm from "./LoginForm";
+import Link from "next/link";
 
 export const metadata = {
   title: "Staff sign in",
@@ -18,6 +19,12 @@ export default function LoginPage() {
       />
       <h1 className="font-serif text-4xl font-semibold">Staff sign in</h1>
       <LoginForm />
+      <Link
+        href="/forgot-password"
+        className="self-center py-2 text-sm font-semibold text-gold-dark hover:underline"
+      >
+        Forgot password?
+      </Link>
     </main>
   );
 }
