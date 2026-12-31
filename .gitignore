@@ -43,3 +43,9 @@ next-env.d.ts
 # AI agent instructions (not used in this project)
 AGENTS.md
 CLAUDE.md
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
