@@ -65,7 +65,7 @@ export default async function SoldGallery({
           </Chip>
         ))}
       </nav>
-
+      <h2 className="sr-only">Recently sold pieces</h2>
       {error && (
         <p role="alert" className="text-red-700">
           We couldn&apos;t load this right now. Please try again in a moment.

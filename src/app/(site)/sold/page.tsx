@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import PageIntro from "@/components/site/PageIntro";
 import SoldGallery from "./SoldGallery";
+import CardGridSkeleton from "@/components/site/CardGridSkeleton";
 
 export const metadata: Metadata = {
   title: "Recently sold",
@@ -20,7 +21,7 @@ export default function SoldPage({
         A few of the pieces our customers have taken home. Each one was one of a
         kind.
       </PageIntro>
-      <Suspense fallback={<p className="text-stone-600">Loading…</p>}>
+      <Suspense fallback={<CardGridSkeleton aspect="aspect-square" />}>
         <SoldGallery searchParams={searchParams} />
       </Suspense>
     </div>

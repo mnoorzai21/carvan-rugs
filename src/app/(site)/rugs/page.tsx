@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import RugCatalog, { type RugFilters } from "./RugCatalog";
+import CardGridSkeleton from "@/components/site/CardGridSkeleton";
 
 export const metadata: Metadata = {
   title: "Rugs",
@@ -25,7 +26,7 @@ export default function RugsPage({
           Each rug is one of a kind. Visit the showroom to see them in person.
         </p>
       </div>
-      <Suspense fallback={<p className="text-stone-600">Loading rugs…</p>}>
+      <Suspense fallback={<CardGridSkeleton />}>
         <RugCatalog searchParams={searchParams} />
       </Suspense>
     </div>

@@ -121,7 +121,7 @@ export default async function RugCatalog({
           )}
         </div>
       </Form>
-
+      <h2 className="sr-only">Rugs for sale</h2>
       <p className="text-sm text-stone-600" aria-live="polite">
         {count ?? 0} {count === 1 ? "rug" : "rugs"}
       </p>

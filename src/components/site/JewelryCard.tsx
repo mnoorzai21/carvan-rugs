@@ -36,7 +36,7 @@ export default function JewelryCard({ item }: { item: JewelryCardData }) {
             className="aspect-square w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex aspect-square w-full items-center justify-center text-sm text-stone-500">
+          <div className="flex aspect-square w-full items-center justify-center text-sm text-stone-600">
             Photo coming soon
           </div>
         )}

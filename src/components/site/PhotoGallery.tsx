@@ -18,7 +18,7 @@ export default function PhotoGallery({ photos, title }: Props) {
 
   if (photos.length === 0) {
     return (
-      <div className="flex aspect-[4/5] w-full items-center justify-center bg-sand text-stone-500">
+      <div className="flex aspect-[4/5] w-full items-center justify-center bg-sand text-stone-600">
         Photo coming soon
       </div>
     );
