@@ -73,9 +73,9 @@ export default function Home() {
               alt="A hand-knotted Afghan rug on display in the Carvan showroom"
               transform="c_limit,w_900"
               width={900}
-              height={1200}
+              height={983}
               priority
-              className="aspect-[3/4] h-auto w-full max-w-[390px] object-contain shadow-xl"
+              className="aspect-[952/1040] h-auto w-full max-w-[476px] object-contain shadow-xl"
             />
           </div>
         </div>
