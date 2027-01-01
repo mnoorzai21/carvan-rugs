@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import JewelryShowcase, { type JewelryFilters } from "./JewelryShowcase";
+import CardGridSkeleton from "@/components/site/CardGridSkeleton";
 
 export const metadata: Metadata = {
   title: "Jewelry",
@@ -25,7 +26,7 @@ export default function JewelryPage({
           Certificates are available on request. Call or WhatsApp us for prices.
         </p>
       </div>
-      <Suspense fallback={<p className="text-stone-600">Loading jewelry…</p>}>
+      <Suspense fallback={<CardGridSkeleton aspect="aspect-square" />}>
         <JewelryShowcase searchParams={searchParams} />
       </Suspense>
     </div>

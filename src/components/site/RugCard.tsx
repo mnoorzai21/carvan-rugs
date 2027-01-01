@@ -26,7 +26,7 @@ export default function RugCard({ rug }: { rug: RugCardData }) {
             className="aspect-[4/5] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex aspect-[4/5] w-full items-center justify-center text-sm text-stone-500">
+          <div className="flex aspect-[4/5] w-full items-center justify-center text-sm text-stone-600">
             Photo coming soon
           </div>
         )}

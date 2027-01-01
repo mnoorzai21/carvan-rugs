@@ -99,7 +99,7 @@ export default async function JewelryShowcase({
           </nav>
         </div>
       </div>
-
+      <h2 className="sr-only">Jewelry and loose stones</h2>
       <p className="text-sm text-stone-600" aria-live="polite">
         {count ?? 0} {count === 1 ? "piece" : "pieces"}
       </p>

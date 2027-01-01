@@ -72,7 +72,10 @@ export default function Home() {
               src={SITE_PHOTOS.hero}
               alt="A hand-knotted Afghan rug on display in the Carvan showroom"
               transform="c_limit,w_900"
-              className="max-h-[520px] w-auto object-contain shadow-xl"
+              width={900}
+              height={1200}
+              priority
+              className="aspect-[3/4] h-auto w-full max-w-[390px] object-contain shadow-xl"
             />
           </div>
         </div>
@@ -120,7 +123,9 @@ export default function Home() {
                 src={SITE_PHOTOS.jewelry}
                 alt="A silver ring set with a blue star sapphire"
                 transform="c_limit,w_900"
-                className="max-h-[400px] w-auto object-contain shadow-2xl ring-1 ring-gold/40"
+                width={900}
+                height={675}
+                className="aspect-[4/3] h-auto w-full max-w-[533px] object-contain shadow-2xl ring-1 ring-gold/40"
               />
             </div>
           ) : (
